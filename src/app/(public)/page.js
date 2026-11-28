@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import { useApiData } from '@/lib/useApiData';
+import HighlightCarousel from '@/components/shared/HighlightCarousel';
 
 function isTicketOnSale(ticket) {
   if (!ticket) return false;
@@ -120,6 +121,7 @@ export default function HomePage() {
 
       {/* KONTEN UTAMA */}
       <main className="max-w-6xl mx-auto px-4 md:px-8 pt-12 space-y-14">
+        <HighlightCarousel gigs={popularGigs.slice(0, 4)} />
         
         {/* 2. SECTION: POPULAR GIGS (HORIZONTAL CAROUSEL + TOMBOL < >) */}
         <section className="space-y-5">
