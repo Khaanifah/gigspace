@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import NotificationBell from '@/components/shared/NotificationBell';
 
 const ADMIN_NAV_ITEMS = [
   { label: 'Antrean Kurasi', href: '/admin/curation' },
@@ -62,57 +63,60 @@ export default function AdminShell({ children }) {
           </span>
         </div>
 
-        {/* Profil & Keluar */}
-        <div className="relative flex-shrink-0" ref={dropdownRef}>
-          <button
-            type="button"
-            onClick={() => setIsProfileOpen((prev) => !prev)}
-            aria-label="Profil Administrator"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-200 hover:ring-2 hover:ring-[#FF2E9A]/50 transition flex items-center justify-center overflow-hidden cursor-pointer focus:outline-none"
-          >
-            <svg
-              className="w-5 h-5 text-gray-600"
-              fill="currentColor"
-              viewBox="0 0 24 24"
+        {/* Notifikasi, Profil & Keluar */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+          <NotificationBell />
+          <div className="relative flex-shrink-0" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setIsProfileOpen((prev) => !prev)}
+              aria-label="Profil Administrator"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-200 hover:ring-2 hover:ring-[#FF2E9A]/50 transition flex items-center justify-center overflow-hidden cursor-pointer focus:outline-none"
             >
-              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-            </svg>
-          </button>
+              <svg
+                className="w-5 h-5 text-gray-600"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+              </svg>
+            </button>
 
-          {isProfileOpen && (
-            <div className="absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-xl border border-pink-100 py-2 z-50">
-              <div className="px-4 py-2.5 border-b border-pink-100">
-                <p className="text-xs font-extrabold text-[#1C1C1C]">
-                  Administrator
-                </p>
-                <p className="text-[11px] text-gray-500 truncate mt-0.5">
-                  {adminEmail}
-                </p>
-              </div>
+            {isProfileOpen && (
+              <div className="absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-xl border border-pink-100 py-2 z-50">
+                <div className="px-4 py-2.5 border-b border-pink-100">
+                  <p className="text-xs font-extrabold text-[#1C1C1C]">
+                    Administrator
+                  </p>
+                  <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                    {adminEmail}
+                  </p>
+                </div>
 
-              <div className="pt-1.5 px-2">
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold text-rose-600 hover:bg-rose-50 transition flex items-center gap-2.5 cursor-pointer"
-                >
-                  <svg
-                    className="w-4 h-4 stroke-current"
-                    fill="none"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
+                <div className="pt-1.5 px-2">
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold text-rose-600 hover:bg-rose-50 transition flex items-center gap-2.5 cursor-pointer"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"
-                    />
-                  </svg>
-                  <span>Keluar</span>
-                </button>
+                    <svg
+                      className="w-4 h-4 stroke-current"
+                      fill="none"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"
+                      />
+                    </svg>
+                    <span>Keluar</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </header>
 

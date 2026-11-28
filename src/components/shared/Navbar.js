@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import NotificationBell from '@/components/shared/NotificationBell';
 import { createBrowserClient } from '@supabase/ssr';
 
 export default function Navbar() {
@@ -103,23 +104,26 @@ export default function Navbar() {
           </nav>
 
           {activeLoggedIn ? (
-            <Link
-              href="/profile"
-              title={`Profil Akun (${activeEmail})`}
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FF2E9A] text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-md hover:opacity-90 transition border-2 border-white/25 overflow-hidden flex-shrink-0"
-            >
-              {activeAvatar ? (
-                <img
-                  src={activeAvatar}
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                />
-              ) : activeName ? (
-                activeName.charAt(0).toUpperCase()
-              ) : (
-                '👤'
-              )}
-            </Link>
+            <>
+              <NotificationBell tone="dark" />
+              <Link
+                href="/profile"
+                title={`Profil Akun (${activeEmail})`}
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FF2E9A] text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-md hover:opacity-90 transition border-2 border-white/25 overflow-hidden flex-shrink-0"
+              >
+                {activeAvatar ? (
+                  <img
+                    src={activeAvatar}
+                    alt="Profile"
+                    className="w-full h-full object-cover"
+                  />
+                ) : activeName ? (
+                  activeName.charAt(0).toUpperCase()
+                ) : (
+                  '👤'
+                )}
+              </Link>
+            </>
           ) : (
             <Link
               href="/auth"

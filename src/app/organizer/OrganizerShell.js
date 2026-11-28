@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LogoutButton from '@/components/shared/LogoutButton';
+import NotificationBell from '@/components/shared/NotificationBell';
 
 const EO_NAV_ITEMS = [
   { label: 'Ringkasan', href: '/organizer', exact: true },
@@ -49,6 +50,7 @@ export default function OrganizerShell({ children }) {
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+          <NotificationBell />
           <LogoutButton className="text-xs font-bold text-gray-600 hover:text-[#FF2E9A] px-3 py-2 rounded-xl hover:bg-[#FFF0F6] transition cursor-pointer" />
         </div>
       </header>
