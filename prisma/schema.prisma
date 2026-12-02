@@ -72,6 +72,27 @@ enum OutboxStatus {
   FAILED
 }
 
+// Pengembalian dana saat acara dibatalkan. Dicatat di sini, uangnya ditransfer admin secara manual.
+enum RefundStatus {
+  PENDING
+  COMPLETED
+}
+
+model Refund {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId     String       @unique @map("order_id") @db.Uuid
+  amount      Int
+  status      RefundStatus @default(PENDING)
+  note        String?
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt DateTime?    @map("completed_at") @db.Timestamptz(6)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt])
+  @@map("refunds")
+}
+
 // ───────────── PENGGUNA ─────────────
 
 model User {
@@ -214,6 +235,7 @@ model Order {
   user    User        @relation(fields: [userId], references: [id], onDelete: Restrict)
   items   OrderItem[]
   payment Payment?
+  refund  Refund?
 
   @@index([userId, createdAt])
   @@index([status, expiresAt])
@@ -299,6 +321,25 @@ model PaymentVerification {
 
   @@index([paymentId])
   @@map("payment_verifications")
+}
+
+// ───────────── REFUND ─────────────
+
+// Satu refund per pesanan (orderId unik): pembatalan yang terpicu dua kali tidak bisa menggandakan utang.
+// Pesanan tetap PAID sebagai catatan keuangan; kewajiban mengembalikan uang dicatat di tabel ini.
+model Refund {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId     String       @unique @map("order_id") @db.Uuid
+  amount      Int // total yang dibayar pembeli saat acara dibatalkan (termasuk biaya layanan)
+  status      RefundStatus @default(PENDING)
+  note        String?
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt DateTime?    @map("completed_at") @db.Timestamptz(6)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt])
+  @@map("refunds")
 }
 
 // ───────────── E-TICKET ─────────────

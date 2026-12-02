@@ -71,12 +71,14 @@ export async function getOrganizerDashboard(user) {
   });
 
   const published = rows.filter((r) => r.status === 'PUBLISHED');
+  // Acara dibatalkan: pesanannya masuk daftar refund, jadi bukan pendapatan dan bukan tiket terjual.
+  const counted = rows.filter((r) => r.status !== 'CANCELLED');
 
   return {
     profile,
     totals: {
-      revenue: rows.reduce((sum, r) => sum + r.revenue, 0),
-      sold: rows.reduce((sum, r) => sum + r.sold, 0),
+      revenue: counted.reduce((sum, r) => sum + r.revenue, 0),
+      sold: counted.reduce((sum, r) => sum + r.sold, 0),
       remaining: published.reduce((sum, r) => sum + r.remaining, 0),
     },
     eventCount: rows.length,
@@ -155,7 +157,8 @@ export async function listAttendees(user, { page, pageSize, eventId, status, q }
   return {
     items: rows.map(toAttendeeView),
     counts: {
-      total: grouped.reduce((sum, g) => sum + g._count._all, 0),
+      // hanya tiket yang masih sah (belum dipakai + sudah masuk); tiket batal tidak menambah penyebut "Masuk x / y"
+      total: (byStatus.ACTIVE ?? 0) + (byStatus.USED ?? 0),
       checkedIn: byStatus.USED ?? 0,
     },
     events,

@@ -178,7 +178,7 @@ export async function listOrganizerEvents(user) {
         startsAt: ev.startsAt,
         venueName: ev.venue ? `${ev.venue.name}, ${ev.venue.city}` : 'Lokasi menyusul',
         sold: s.sold,
-        revenue: s.revenue,
+        revenue: ev.status === 'CANCELLED' ? 0 : s.revenue, // uangnya dikembalikan ke pembeli
         quota: ev.ticketTypes.reduce((sum, t) => sum + t.quota, 0),
       };
     }),
