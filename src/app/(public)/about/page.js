@@ -1,4 +1,5 @@
 'use client';
+import StageLights from '@/components/shared/StageLights';
 
 const alurPemesanan = [
   'Pilih konser',
@@ -30,6 +31,7 @@ export default function AboutPage() {
           />
           {/* Subtle Dark Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/50 pointer-events-none" />
+          <StageLights />
 
           {/* Judul ABOUT US (Bebas Neue) */}
           <h1 

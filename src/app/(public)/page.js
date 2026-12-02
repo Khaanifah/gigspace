@@ -4,6 +4,8 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { useApiData } from '@/lib/useApiData';
 import HighlightCarousel from '@/components/shared/HighlightCarousel';
+import DiscoverBanner from '@/components/shared/DiscoverBanner';
+import StageLights from '@/components/shared/StageLights';
 
 function isTicketOnSale(ticket) {
   if (!ticket) return false;
@@ -108,6 +110,7 @@ export default function HomePage() {
           className="absolute inset-0 w-full h-full object-cover opacity-35 grayscale"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70 pointer-events-none" />
+        <StageLights />
 
         <div className="relative z-10 space-y-2">
           <h1 className="font-bebas text-7xl sm:text-8xl md:text-[130px] text-white tracking-[0.06em] uppercase leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
@@ -175,7 +178,7 @@ export default function HomePage() {
               <Link
                 key={`popular-${gig.id}`}
                 href={`/events/${gig.id}`}
-                className="group min-w-[235px] sm:min-w-[250px] max-w-[250px] bg-[#FFF0F6] rounded-2xl p-3 border border-pink-100/80 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between flex-shrink-0"
+                className="group min-w-[280px] sm:min-w-[320px] max-w-[320px] bg-[#FFF0F6] rounded-2xl p-4 border border-pink-100/80 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between flex-shrink-0"
               >
                 <div>
                   <div className="h-32 w-full rounded-xl overflow-hidden bg-black">
@@ -190,7 +193,7 @@ export default function HomePage() {
                     <p className="text-[9px] font-bold uppercase tracking-wider text-[#FF2E9A]/60">
                       {gig.location}
                     </p>
-                    <h3 className="text-sm font-extrabold text-[#FF2E9A] mt-0.5 line-clamp-1 group-hover:underline">
+                    <h3 className="text-base font-extrabold text-[#FF2E9A] mt-0.5 line-clamp-1 group-hover:underline">
                       {gig.title}
                     </h3>
                     <p className="text-[11px] font-medium text-[#FF2E9A]/75 line-clamp-1">
@@ -200,7 +203,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-3 pt-2.5 px-1 border-t border-[#FF2E9A]/15">
-                  <p className="text-[9px] font-medium text-[#FF2E9A]/65">
+                  <p className="text-xs font-medium text-[#FF2E9A]/65">
                     Mulai dari
                   </p>
                   <p className="text-sm font-black text-[#FF2E9A]">
@@ -234,7 +237,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
             {upcomingGigs.map((gig) => (
               <Link
                 key={`upcoming-${gig.id}`}
@@ -242,7 +245,7 @@ export default function HomePage() {
                 className="group bg-[#FFF0F6] rounded-2xl p-3 border border-pink-100/80 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-32 w-full rounded-xl overflow-hidden bg-black">
+                  <div className="h-44 sm:h-52 w-full rounded-xl overflow-hidden bg-black">
                     <img
                       src={gig.image}
                       alt={gig.title}
@@ -251,13 +254,13 @@ export default function HomePage() {
                   </div>
 
                   <div className="pt-3 px-1">
-                    <p className="text-[9px] font-bold uppercase tracking-wider text-[#FF2E9A]/60">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#FF2E9A]/60">
                       {gig.location}
                     </p>
                     <h3 className="text-sm font-extrabold text-[#FF2E9A] mt-0.5 line-clamp-1 group-hover:underline">
                       {gig.title}
                     </h3>
-                    <p className="text-[11px] font-medium text-[#FF2E9A]/75 line-clamp-1">
+                    <p className="text-sm font-medium text-[#FF2E9A]/75 line-clamp-1">
                       {gig.organizer}
                     </p>
                   </div>
@@ -267,7 +270,7 @@ export default function HomePage() {
                   <p className="text-[9px] font-medium text-[#FF2E9A]/65">
                     Mulai dari
                   </p>
-                  <p className="text-sm font-black text-[#FF2E9A]">
+                  <p className="text-lg font-black text-[#FF2E9A]">
                     {renderStartingPrice(gig)}
                   </p>
                 </div>
@@ -373,7 +376,7 @@ export default function HomePage() {
             })}
           </div>
         </section>
-
+            <DiscoverBanner />
       </main>
     </div>
   );

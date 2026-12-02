@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { EmptyState, ErrorState, GigsGridSkeleton } from '@/components/shared/UIStates';
 import { useApiData } from '@/lib/useApiData';
+import StageLights from '@/components/shared/StageLights';
 
 const GENRE_CHOICES = ['All', 'Indie', 'Rock', 'Classic'];
 
@@ -90,7 +91,7 @@ function DiscoverContent() {
     setCurrentPage(1);
   }, [genreFromUrl]);
 
-  const ITEMS_PER_PAGE = 16; // 4 kolom x 4 baris
+  const ITEMS_PER_PAGE = 12; // 3 kolom x 4 baris
 
   // Filter, urutan, dan pagination diproses di server (GET /api/events)
   const query = new URLSearchParams({
@@ -134,6 +135,7 @@ function DiscoverContent() {
             className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-luminosity scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/50 pointer-events-none" />
+          <StageLights />
 
           <h1
             className="relative z-10 font-bebas text-5xl sm:text-7xl md:text-8xl text-white tracking-[0.08em] uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]"
@@ -254,14 +256,14 @@ function DiscoverContent() {
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {paginatedConcerts.map((gig) => (
                   <Link
                     key={gig.id}
                     href={`/events/${gig.id}`}
                     className="group bg-[#FFF0F6] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col border border-pink-100"
                   >
-                    <div className="relative h-36 w-full overflow-hidden bg-black">
+                    <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-black">
                       <img
                         src={gig.image}
                         alt={gig.title}
@@ -269,24 +271,24 @@ function DiscoverContent() {
                       />
                     </div>
 
-                    <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                       <div>
-                        <p className="text-[10px] font-medium text-[#FF2E9A]/70 leading-tight">
+                        <p className="text-xs font-medium text-[#FF2E9A]/70 leading-tight">
                           {gig.location}
                         </p>
-                        <h3 className="text-sm md:text-base font-extrabold text-[#FF2E9A] leading-snug mt-0.5 line-clamp-1">
+                        <h3 className="text-base md:text-lg font-extrabold text-[#FF2E9A] leading-snug mt-0.5 line-clamp-1">
                           {gig.title}
                         </h3>
-                        <p className="text-[11px] font-medium text-[#FF2E9A]/80 mt-0.5 line-clamp-1">
+                        <p className="text-sm font-medium text-[#FF2E9A]/80 mt-0.5 line-clamp-1">
                           {gig.organizer}
                         </p>
                       </div>
 
                       <div className="pt-2.5 border-t border-[#FF2E9A]/20">
-                        <p className="text-[10px] font-medium text-[#FF2E9A]/70">
+                        <p className="text-xs font-medium text-[#FF2E9A]/70">
                           Mulai dari
                         </p>
-                        <p className="text-sm md:text-base font-black text-[#FF2E9A] mt-0.5">
+                        <p className="text-base md:text-xl font-black text-[#FF2E9A] mt-0.5">
                           {renderStartingPrice(gig)}
                         </p>
                       </div>

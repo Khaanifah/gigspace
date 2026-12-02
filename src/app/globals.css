@@ -33,3 +33,54 @@
     scrollbar-width: none;
   }
 }
+
+@keyframes stage-sweep {
+  from { transform: rotate(var(--sweep-from)); }
+  to   { transform: rotate(var(--sweep-to)); }
+}
+
+.stage-beam {
+  transform-origin: 50% 0;
+  transform: rotate(var(--sweep-from));
+  background: conic-gradient(
+    from 170deg at 50% 0%,
+    transparent 0deg,
+    var(--beam-color) 10deg,
+    transparent 20deg
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 90%);
+  animation: stage-sweep var(--sweep-duration) ease-in-out var(--sweep-delay) infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-beam { animation: none; }
+}
+
+/*Latar bertekstur*/
+.bg-\[\#FAF8ED\].min-h-screen {
+  background-color: transparent;
+}
+
+/* Grain halus, menutupi layar */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.11 0 0 0 0 0.11 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Titik halftone menutupi seluruh layar */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 46, 154, 0.2) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}

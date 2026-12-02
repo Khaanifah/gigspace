@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import StageLights from '@/components/shared/StageLights';
 
 const AUTOPLAY_MS = 6000;
 
@@ -56,7 +57,7 @@ export default function HighlightCarousel({ gigs = [] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Konser pilihan"
-      className="relative overflow-hidden rounded-3xl bg-[#1C1C1C] text-white"
+      className="relative overflow-hidden rounded-md bg-[#1C1C1C] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -64,9 +65,8 @@ export default function HighlightCarousel({ gigs = [] }) {
       onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Cahaya warna di latar */}
-      <div className="pointer-events-none absolute -top-24 -left-16 h-72 w-72 rounded-full bg-[#5D00FF]/40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-[#FF2E9A]/30 blur-3xl" />
+      {/* Sinar lampu panggung di latar */}
+      <StageLights />
 
       {/* Deretan slide */}
       <div
@@ -89,11 +89,11 @@ export default function HighlightCarousel({ gigs = [] }) {
               {/* Teks */}
               <div className="order-2 min-w-0 space-y-4 md:order-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#CFFF04] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#1C1C1C]">
+                  <span className="rounded-sm bg-[#CFFF04] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#1C1C1C]">
                     Spotlight
                   </span>
                   {gig.genre && (
-                    <span className="rounded-full border border-white/30 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/80">
+                    <span className="rounded-sm border border-white/30 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/80">
                       {gig.genre}
                     </span>
                   )}
@@ -117,7 +117,7 @@ export default function HighlightCarousel({ gigs = [] }) {
                   <Link
                     href={`/events/${gig.id}`}
                     tabIndex={isActive ? 0 : -1}
-                    className="rounded-full bg-[#FF2E9A] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-pink-500"
+                    className="rounded-sm bg-[#FF2E9A] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-pink-500"
                   >
                     Lihat Detail
                   </Link>
@@ -134,7 +134,7 @@ export default function HighlightCarousel({ gigs = [] }) {
 
               {/* Poster */}
               <div className="order-1 md:order-2">
-                <div className="h-52 overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl sm:h-64 md:h-80 md:rotate-2 md:transition-transform md:duration-300 md:hover:rotate-0">
+                <div className="h-52 overflow-hidden rounded-md border border-white/15 bg-black shadow-2xl sm:h-64 md:h-80 md:rotate-2 md:transition-transform md:duration-300 md:hover:rotate-0">
                   {gig.image ? (
                     <img
                       src={gig.image}
@@ -164,7 +164,7 @@ export default function HighlightCarousel({ gigs = [] }) {
                 onClick={() => goTo(i)}
                 aria-label={`Tampilkan slide ${i + 1}`}
                 aria-current={i === active}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`h-2 rounded-sm transition-all cursor-pointer ${
                   i === active ? 'w-8 bg-[#CFFF04]' : 'w-2 bg-white/35 hover:bg-white/60'
                 }`}
               />
@@ -176,7 +176,7 @@ export default function HighlightCarousel({ gigs = [] }) {
               type="button"
               onClick={() => goTo(active - 1)}
               aria-label="Slide sebelumnya"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-lg font-bold transition hover:border-[#CFFF04] hover:text-[#CFFF04] cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/30 text-lg font-bold transition hover:border-[#CFFF04] hover:text-[#CFFF04] cursor-pointer"
             >
               ‹
             </button>
@@ -184,7 +184,7 @@ export default function HighlightCarousel({ gigs = [] }) {
               type="button"
               onClick={() => goTo(active + 1)}
               aria-label="Slide berikutnya"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-lg font-bold transition hover:border-[#CFFF04] hover:text-[#CFFF04] cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/30 text-lg font-bold transition hover:border-[#CFFF04] hover:text-[#CFFF04] cursor-pointer"
             >
               ›
             </button>
