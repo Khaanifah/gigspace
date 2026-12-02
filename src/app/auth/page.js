@@ -21,6 +21,13 @@ const ROLES = [
   },
 ];
 
+// Tujuan setelah login ditentukan dari role akun yang dikirim server, bukan dari pilihan di layar.
+function redirectForRole(role) {
+  if (role === 'ADMIN') return '/admin/curation';
+  if (role === 'ORGANIZER') return '/organizer';
+  return '/';
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputClass =
@@ -138,7 +145,6 @@ export default function AuthPage() {
 
   // Langkah: 'login' | 'register' | 'verify' | 'forgot' | 'reset'
   const [step, setStep] = useState('login');
-  const [selectedRoleId, setSelectedRoleId] = useState('user');
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -150,8 +156,6 @@ export default function AuthPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [infoMessage, setInfoMessage] = useState('');
   const [resendCooldown, setResendCooldown] = useState(0);
-
-  const selectedRole = ROLES.find((r) => r.id === selectedRoleId) || ROLES[0];
 
   // Timer hitung mundur kirim ulang kode
   useEffect(() => {
@@ -221,11 +225,11 @@ export default function AuthPage() {
       const { json } = await postJson('/api/auth/login', {
         email: cleanEmail,
         password,
-        door: selectedRole.id,
+        door: 'user', // pintu umum: server menerima semua role dan mencocokkan dengan database
       });
 
       if (json?.success) {
-        window.location.href = json.data.redirectTo || selectedRole.redirectTo || '/';
+        window.location.href = redirectForRole(json.data?.user?.role);
         return;
       }
 
@@ -313,14 +317,14 @@ export default function AuthPage() {
       const { json } = await postJson('/api/auth/verify-email', {
         email: email.trim(),
         token,
-        door: selectedRole.id,
+        door: 'user',
       });
 
       if (!json?.success) {
         setErrorMessage(json?.message || 'Kode tidak valid atau sudah kedaluwarsa.');
         return;
       }
-      window.location.href = json.data.redirectTo || '/';
+      window.location.href = redirectForRole(json.data?.user?.role);
     } catch {
       setErrorMessage('Terjadi kesalahan jaringan. Silakan coba lagi.');
     } finally {
@@ -541,15 +545,15 @@ export default function AuthPage() {
         </div>
 
         <div className="w-full max-w-md mx-auto space-y-7 pt-8 sm:pt-0">
-          {/* LOGIN EMAIL + PASSWORD + DROPDOWN ROLE */}
+          {/* LOGIN EMAIL + PASSWORD (role ditentukan otomatis dari akun) */}
           {step === 'login' && (
             <>
               <div className="space-y-1.5">
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1C1C1C] tracking-tight">
-                  Masuk sebagai {selectedRole.label}
+                  Masuk ke Gigspace
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-500">
-                  Masukkan email, password, dan role akun Anda.
+                  Masukkan email dan password akun Anda.
                 </p>
               </div>
 
@@ -576,35 +580,6 @@ export default function AuthPage() {
                   onChange={setPassword}
                 />
 
-                <div className="space-y-1.5">
-                  <label htmlFor="auth-role" className="block text-xs font-bold text-[#1C1C1C]">
-                    Role
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="auth-role"
-                      value={selectedRoleId}
-                      onChange={(e) => setSelectedRoleId(e.target.value)}
-                      className={`${inputClass} appearance-none pr-10 bg-white cursor-pointer`}
-                    >
-                      {ROLES.map((role) => (
-                        <option key={role.id} value={role.id}>
-                          {role.label}
-                        </option>
-                      ))}
-                    </select>
-                    <svg
-                      className="w-4 h-4 text-gray-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
-
                 <div className="flex justify-end">
                   <button
                     type="button"
@@ -620,18 +595,12 @@ export default function AuthPage() {
                 </button>
               </form>
 
-              {selectedRole.id === 'user' ? (
-                <p className="text-center text-xs text-gray-500">
-                  Belum punya akun?{' '}
-                  <button type="button" onClick={() => goTo('register')} className={linkButtonClass}>
-                    Daftar
-                  </button>
-                </p>
-              ) : (
-                <p className="text-center text-xs text-gray-400">
-                  Akun {selectedRole.label} dibuat oleh pengelola Gigspace.
-                </p>
-              )}
+              <p className="text-center text-xs text-gray-500">
+                Belum punya akun?{' '}
+                <button type="button" onClick={() => goTo('register')} className={linkButtonClass}>
+                  Daftar
+                </button>
+              </p>
 
               {fastLoginPanel}
             </>

@@ -2,21 +2,12 @@ import Link from 'next/link';
 import { getSessionUser } from '@/server/auth/session';
 import { getOrganizerDashboard } from '@/server/organizer/service';
 
-function formatRupiah(amount) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  })
-    .format(Number(amount) || 0)
-    .replace('IDR', 'Rp');
-}
-
 export default async function OrganizerHome() {
   const user = await getSessionUser();
   // Semua angka berasal dari database (lihat server/organizer/service.js)
   const { profile, totals, eventCount, activeEvents, chartItems } = await getOrganizerDashboard(user);
-  const { revenue: totalRevenue, sold: totalSold, remaining: remainingQuota } = totals;
+  // Pendapatan sengaja tidak ditampilkan ke EO; rekap penjualan diberikan admin.
+  const { sold: totalSold, remaining: remainingQuota } = totals;
   const maxChartSold = Math.max(...chartItems.map((c) => c.sold), 1);
 
   return (
@@ -73,10 +64,10 @@ export default async function OrganizerHome() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
         <div className="rounded-2xl bg-[#FFF9FC] border border-[#FF2E9A]/50 p-5 space-y-1.5">
           <p className="text-xs font-extrabold text-[#FF2E9A] uppercase tracking-wider">
-            Total Pendapatan
+            Acara Aktif
           </p>
           <p className="text-2xl sm:text-3xl font-black text-[#1C1C1C]">
-            {formatRupiah(totalRevenue)}
+            {activeEvents.length}
           </p>
         </div>
 

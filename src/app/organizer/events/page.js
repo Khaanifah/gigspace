@@ -35,16 +35,6 @@ function formatDate(date) {
     .replace('.', ':') + ' WIB';
 }
 
-function formatRupiah(amount) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  })
-    .format(Number(amount) || 0)
-    .replace('IDR', 'Rp');
-}
-
 export default async function OrganizerEventsPage({ searchParams }) {
   const resolvedParams = await searchParams;
   const activeFilter = String(resolvedParams?.status || 'ALL').toUpperCase();
@@ -130,13 +120,12 @@ export default async function OrganizerEventsPage({ searchParams }) {
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[650px]">
+          <table className="w-full text-left border-collapse min-w-[520px]">
             <thead>
               <tr className="border-b border-pink-100 text-xs font-extrabold text-[#FF2E9A]">
                 <th className="py-3 px-3">Judul Acara</th>
                 <th className="py-3 px-3">Lokasi</th>
                 <th className="py-3 px-3">Tiket Terjual / Kuota</th>
-                <th className="py-3 px-3">Pendapatan</th>
                 <th className="py-3 px-3 text-right">Status</th>
               </tr>
             </thead>
@@ -159,9 +148,6 @@ export default async function OrganizerEventsPage({ searchParams }) {
                   </td>
                   <td className="py-4 px-3 font-bold text-[#FF2E9A]">
                     {ev.sold} / {ev.quota}
-                  </td>
-                  <td className="py-4 px-3 font-extrabold text-[#1C1C1C]">
-                    {formatRupiah(ev.revenue)}
                   </td>
                   <td className="py-4 px-3 text-right">
                     <span
