@@ -78,21 +78,6 @@ enum RefundStatus {
   COMPLETED
 }
 
-model Refund {
-  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  orderId     String       @unique @map("order_id") @db.Uuid
-  amount      Int
-  status      RefundStatus @default(PENDING)
-  note        String?
-  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
-  completedAt DateTime?    @map("completed_at") @db.Timestamptz(6)
-
-  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
-
-  @@index([status, createdAt])
-  @@map("refunds")
-}
-
 // ───────────── PENGGUNA ─────────────
 
 model User {

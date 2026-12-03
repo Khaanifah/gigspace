@@ -41,6 +41,7 @@ function toGroupView(order) {
     image: event ? publicImageUrl(event.posterPath) : null,
     quantity: tickets.length,
     isScanned: tickets.length > 0 && tickets.every((t) => t.isScanned),
+    isCancelled: event?.status === 'CANCELLED', // acara dibatalkan: tiket tidak berlaku
     eventTimestamp: event ? eventEndsAt(event).toISOString() : null, // tiket kedaluwarsa setelah acara berakhir
     items: tickets,
   };
@@ -71,6 +72,9 @@ export async function getTicketGroup(user, orderCode) {
     include: groupInclude,
   });
   if (!order) throw new AppError('TICKET_NOT_FOUND', 'Tiket tidak ditemukan.', 404);
+  if (order.items[0]?.ticketType.event.status === 'CANCELLED') {
+    throw new AppError('EVENT_CANCELLED', 'Acara ini dibatalkan. Tiket tidak berlaku dan pengembalian dana akan diproses admin.', 409);
+  }
   return toGroupView(order);
 }
 

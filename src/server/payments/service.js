@@ -216,6 +216,12 @@ export async function approvePayment(admin, paymentId, note, log) {
     if (!payment) throw new AppError('PAYMENT_NOT_FOUND', 'Pembayaran tidak ditemukan.', 404);
     const order = payment.order;
 
+    // Acara dibatalkan setelah pembayaran ini masuk antrean: jangan terbitkan tiket untuk acara yang batal.
+    // Pembayaran akan dirapikan menjadi refund oleh penyapu terjadwal.
+    if (order.items.some((it) => it.ticketType.event.status === 'CANCELLED')) {
+      throw new AppError('EVENT_CANCELLED', 'Acara ini sudah dibatalkan, pembayaran tidak dapat disetujui. Dana pembeli akan diproses sebagai refund.', 409);
+    }
+
     // 1) Penjaga: hanya pembayaran UNDER_REVIEW yang boleh disetujui, dan hanya sekali.
     //    Dua admin menekan "setujui" bersamaan -> satu berhasil, satu mendapat 409.
     const guard = await tx.payment.updateMany({ where: { id: paymentId, status: 'UNDER_REVIEW' }, data: { status: 'APPROVED' } });

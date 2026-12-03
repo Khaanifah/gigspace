@@ -6,7 +6,7 @@ export const curationIdSchema = z.string().uuid('ID acara tidak valid.');
 export const listCurationSchema = z.object({
   page: z.coerce.number().int().min(1).max(10000).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(20),
-  group: z.enum(['pending', 'approved', 'rejected']).optional(),
+  group: z.enum(['pending', 'approved', 'rejected', 'cancelled']).optional(),
   q: z.string().trim().min(1).max(100).optional(),
 });
 

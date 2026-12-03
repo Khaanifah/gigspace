@@ -9,8 +9,8 @@ import NotificationBell from '@/components/shared/NotificationBell';
 const ADMIN_NAV_ITEMS = [
   { label: 'Antrean Kurasi', href: '/admin/curation' },
   { label: 'Verifikasi Pembayaran', href: '/admin/payments' },
+  { label: 'Refund', href: '/admin/refunds' },
   { label: 'Manajemen Pengguna', href: '/admin/users' },
-  { label: 'Rekap Penjualan', href: '/admin/reports' },
   { label: 'Pesan Kontak', href: '/admin/contact' },
 ];
 

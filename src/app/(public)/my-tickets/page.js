@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { EmptyState, ErrorState, GigsGridSkeleton } from '@/components/shared/UIStates';
 import { getTicketStatus } from '@/lib/ticketStatus';
 import { useApiData } from '@/lib/useApiData';
-import StageLights from '@/components/shared/StageLights';
 
 export default function MyTicketsPage() {
   const router = useRouter();
@@ -26,7 +25,6 @@ export default function MyTicketsPage() {
             className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-luminosity scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/50 pointer-events-none" />
-          <StageLights />
 
           <h1 className="relative z-10 font-bebas text-5xl sm:text-7xl md:text-8xl text-white tracking-[0.08em] uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
             MY TICKETS
@@ -158,7 +156,7 @@ export default function MyTicketsPage() {
                         </span>
                       ) : (
                         <span className="inline-flex items-center px-4 py-1 rounded-full text-[11px] font-bold bg-[#FDE8E8] text-[#E05252] border border-[#F8B4B4]">
-                          Tiket Kedaluwarsa
+                          {status === 'cancelled' ? 'Acara Dibatalkan' : 'Tiket Kedaluwarsa'}
                         </span>
                       )}
 

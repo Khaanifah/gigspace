@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useApiData } from '@/lib/useApiData';
 import { EmptyState, ErrorState, StatusAlert } from '@/components/shared/UIStates';
 import { exportToExcel } from '@/lib/exportExcel';
+import CancelEventButton, { describeCancelSummary } from '@/components/shared/CancelEventButton';
 
 const PAGE_SIZE = 20;
 
@@ -12,9 +13,10 @@ const TABS = [
   { key: 'Pending', group: 'pending', label: 'Pending' },
   { key: 'Disetujui', group: 'approved', label: 'Disetujui' },
   { key: 'Ditolak', group: 'rejected', label: 'Ditolak' },
+  { key: 'Dibatalkan', group: 'cancelled', label: 'Dibatalkan' },
 ];
 
-const GROUP_LABEL = { pending: 'Pending', approved: 'Disetujui', rejected: 'Ditolak' };
+const GROUP_LABEL = { pending: 'Pending', approved: 'Disetujui', rejected: 'Ditolak', cancelled: 'Dibatalkan' };
 
 const TZ = 'Asia/Jakarta';
 const dateLabel = (iso) => new Date(iso).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: TZ });
@@ -68,8 +70,8 @@ export default function AdminCurationPage() {
 
   const items = data?.items ?? [];
   const pagination = data?.pagination;
-  const counts = data?.counts ?? { pending: 0, approved: 0, rejected: 0 };
-  const totalAll = counts.pending + counts.approved + counts.rejected;
+  const counts = data?.counts ?? { pending: 0, approved: 0, rejected: 0, cancelled: 0 };
+  const totalAll = counts.pending + counts.approved + counts.rejected + counts.cancelled;
 
   const closeModal = () => {
     setSelectedEvent(null);
@@ -305,6 +307,8 @@ export default function AdminCurationPage() {
                             ? 'text-emerald-600'
                             : item.group === 'rejected'
                             ? 'text-rose-600'
+                            : item.group === 'cancelled'
+                            ? 'text-gray-500'
                             : 'text-[#FF2E9A]'
                         }
                       >
@@ -416,6 +420,23 @@ export default function AdminCurationPage() {
                 <div className="space-y-1.5">
                   <p className="text-xs font-extrabold text-rose-600">Alasan Penolakan</p>
                   <p className="text-xs text-gray-600 leading-relaxed">{selectedEvent.rejectReason}</p>
+                </div>
+              )}
+
+              {/* Acara yang sedang tayang bisa dibatalkan (tiket dibatalkan, pembeli diberi tahu, refund dicatat) */}
+              {selectedEvent.status === 'PUBLISHED' && (
+                <div className="pt-3 border-t border-pink-100 flex items-center justify-between gap-3">
+                  <p className="text-[11px] text-gray-500">Acara ini sedang tayang.</p>
+                  <CancelEventButton
+                    eventId={selectedEvent.id}
+                    eventTitle={selectedEvent.title}
+                    onCancelled={(summary) => {
+                      closeModal();
+                      setFeedbackMessage(describeCancelSummary(summary));
+                      setTimeout(() => setFeedbackMessage(''), 8000);
+                      reload();
+                    }}
+                  />
                 </div>
               )}
 

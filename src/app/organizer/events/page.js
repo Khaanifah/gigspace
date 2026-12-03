@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getSessionUser } from '@/server/auth/session';
 import { listOrganizerEvents } from '@/server/organizer/events-service';
+import CancelEventButton from '@/components/shared/CancelEventButton';
 
 // Status database -> kunci tampilan (DRAFT dianggap Pending; Selesai/Dibatalkan hanya tampil di "Semua").
 const STATUS_KEY = { PUBLISHED: 'ACTIVE', PENDING_REVIEW: 'PENDING', DRAFT: 'PENDING' };
@@ -33,6 +34,16 @@ function formatDate(date) {
   })
     .format(date)
     .replace('.', ':') + ' WIB';
+}
+
+function formatRupiah(amount) {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+  })
+    .format(Number(amount) || 0)
+    .replace('IDR', 'Rp');
 }
 
 export default async function OrganizerEventsPage({ searchParams }) {
@@ -120,13 +131,15 @@ export default async function OrganizerEventsPage({ searchParams }) {
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[520px]">
+          <table className="w-full text-left border-collapse min-w-[820px]">
             <thead>
               <tr className="border-b border-pink-100 text-xs font-extrabold text-[#FF2E9A]">
                 <th className="py-3 px-3">Judul Acara</th>
                 <th className="py-3 px-3">Lokasi</th>
                 <th className="py-3 px-3">Tiket Terjual / Kuota</th>
+                <th className="py-3 px-3">Pendapatan</th>
                 <th className="py-3 px-3 text-right">Status</th>
+                <th className="py-3 px-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-pink-100/80 text-xs">
@@ -149,6 +162,9 @@ export default async function OrganizerEventsPage({ searchParams }) {
                   <td className="py-4 px-3 font-bold text-[#FF2E9A]">
                     {ev.sold} / {ev.quota}
                   </td>
+                  <td className="py-4 px-3 font-extrabold text-[#1C1C1C]">
+                    {formatRupiah(ev.revenue)}
+                  </td>
                   <td className="py-4 px-3 text-right">
                     <span
                       className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold border ${
@@ -157,6 +173,19 @@ export default async function OrganizerEventsPage({ searchParams }) {
                     >
                       {STATUS_LABEL[ev.key]}
                     </span>
+                  </td>
+                  <td className="py-4 px-3 text-right">
+                    <div className="inline-flex flex-wrap items-center justify-end gap-2">
+                      {(ev.key === 'PENDING' || ev.key === 'REJECTED') && (
+                        <Link
+                          href={`/organizer/events/${ev.id}/edit`}
+                          className="bg-[#FFF0F6] hover:bg-[#FFE4F2] text-[#FF2E9A] border border-pink-200 text-[11px] font-extrabold px-3 py-1.5 rounded-lg transition"
+                        >
+                          {ev.key === 'REJECTED' ? 'Edit & ajukan ulang' : 'Edit'}
+                        </Link>
+                      )}
+                      {ev.key === 'ACTIVE' && <CancelEventButton eventId={ev.id} eventTitle={ev.title} />}
+                    </div>
                   </td>
                 </tr>
               ))}

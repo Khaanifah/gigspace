@@ -9,6 +9,7 @@ const GROUP_STATUSES = {
   pending: ['PENDING_REVIEW'],
   approved: ['PUBLISHED', 'COMPLETED'],
   rejected: ['REJECTED'],
+  cancelled: ['CANCELLED'],
 };
 const CURATION_STATUSES = Object.values(GROUP_STATUSES).flat();
 
@@ -71,7 +72,7 @@ export async function listCuration({ page, pageSize, group, q }) {
     prisma.event.groupBy({ by: ['status'], where: { status: { in: CURATION_STATUSES } }, _count: { _all: true } }),
   ]);
 
-  const counts = { pending: 0, approved: 0, rejected: 0 };
+  const counts = { pending: 0, approved: 0, rejected: 0, cancelled: 0 };
   for (const g of grouped) counts[groupOf(g.status)] += g._count._all;
 
   return {

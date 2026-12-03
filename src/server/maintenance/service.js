@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { expireOverdueOrders } from '@/server/orders/service';
+import { settleStrayOrders } from '@/server/events/cancel-service';
 
 const SIX_HOURS = 6 * 60 * 60 * 1000; // harus sama dengan eventEndsAt di tickets/service.js
 const DAY = 24 * 60 * 60 * 1000;
@@ -43,6 +44,7 @@ export async function purgeOldOutbox(now = new Date()) {
 export async function runMaintenance(log) {
   const tasks = [
     ['expiredOrders', () => expireOverdueOrders(200)],
+    ['strayOrdersSettled', () => settleStrayOrders(log)],
     ['completedEvents', () => completePastEvents()],
     ['purgedNotifications', () => purgeOldReadNotifications()],
     ['purgedOutbox', () => purgeOldOutbox()],
