@@ -11,6 +11,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Verifikasi Pembayaran', href: '/admin/payments' },
   { label: 'Refund', href: '/admin/refunds' },
   { label: 'Manajemen Pengguna', href: '/admin/users' },
+  { label: 'Rekap Penjualan', href: '/admin/reports' },
   { label: 'Pesan Kontak', href: '/admin/contact' },
 ];
 
